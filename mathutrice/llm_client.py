@@ -79,6 +79,8 @@ class DeadlineClient:
 
         self._calls += 1
         try:
+            # Pas de retry : chacun relancerait son propre délai, et le test
+            # d'évaluation pourrait durer 3 x 5 minutes au lieu de 5.
             response = self._client.with_options(
                 timeout=time_left, max_retries=0
             ).chat.completions.create(model=MODEL, messages=messages)
