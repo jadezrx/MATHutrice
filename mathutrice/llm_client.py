@@ -80,7 +80,7 @@ class DeadlineClient:
         self._calls += 1
         try:
             response = self._client.with_options(
-                timeout=time_left, max_retries=0
+                timeout=time_left, max_retries=2
             ).chat.completions.create(model=MODEL, messages=messages)
         except APITimeoutError as e:
             if self._clock() >= self._deadline:
